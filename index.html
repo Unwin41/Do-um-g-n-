@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alimete için bir sürpriz 🎁</title>
+<meta name="description" content="Sana özel bir hediye var. Aç bakalım 🎁">
+<meta property="og:title" content="Alimete için bir sürpriz 🎁">
+<meta property="og:description" content="Sana özel bir hediye var. Aç bakalım 🎁">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+<style>
+  :root {
+    --ink: #2a1840;
+    --muted: #5d4c72;
+    --pink: #ff4f87;
+    --pink-dark: #c2305f;
+    --yellow: #ffc93c;
+    --green: #22c07a;
+    --green-dark: #138a55;
+    --purple: #7b5cd6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, #2b1055 0%, #5b3aa8 55%, #e0598b 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Arka plandaki balonlar */
+  #balloons { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .balloon {
+    position: absolute; bottom: -80px; font-size: 42px; opacity: .55;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    from { transform: translateY(0) rotate(-6deg); }
+    50%  { transform: translateY(-55vh) rotate(6deg); }
+    to   { transform: translateY(-115vh) rotate(-6deg); }
+  }
+
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+  .stage {
+    display: none;
+    position: relative; z-index: 1;
+    width: 100%; max-width: 440px;
+    background: #fff;
+    border-radius: 26px;
+    padding: 30px 22px 26px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(20, 0, 50, .45);
+  }
+  .stage.active { display: block; animation: pop .45s cubic-bezier(.2, 1.4, .4, 1); }
+  @keyframes pop { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .shake { animation: shake .45s !important; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); } 40% { transform: translateX(10px); }
+    60% { transform: translateX(-6px); }  80% { transform: translateX(6px); }
+  }
+
+  .big { font-size: 72px; line-height: 1; margin-bottom: 14px; display: inline-block; }
+  .wobble { animation: wobble 1.6s ease-in-out infinite; }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(0) scale(1); }
+    15% { transform: rotate(-12deg) scale(1.08); }
+    30% { transform: rotate(10deg) scale(1.08); }
+    45% { transform: rotate(-6deg); }
+    60% { transform: rotate(0); }
+  }
+  h1 { font-size: 26px; line-height: 1.2; margin-bottom: 12px; }
+  p { font-size: 17px; line-height: 1.5; color: var(--muted); margin-bottom: 18px; }
+  .small { font-size: 14px; opacity: .8; margin: 14px 0 0; }
+
+  .btn {
+    display: inline-block; border: none; border-radius: 999px;
+    padding: 14px 26px; font: inherit; font-size: 18px; font-weight: 800;
+    background: var(--pink); color: #fff; cursor: pointer;
+    box-shadow: 0 6px 0 var(--pink-dark);
+    transition: transform .08s, box-shadow .08s, background .2s;
+    touch-action: manipulation;
+    user-select: none; -webkit-user-select: none;
+  }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--pink-dark); }
+  .btn.green { background: var(--green); box-shadow: 0 6px 0 var(--green-dark); }
+  .btn.gray { background: #8f82a6; box-shadow: 0 6px 0 #625679; }
+  .btn.small-btn { font-size: 15px; padding: 11px 18px; }
+  .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* Yükleme çubuğu */
+  .bar { height: 26px; background: #efe8f7; border-radius: 999px; overflow: hidden; margin: 8px 0 8px; }
+  .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--yellow)); border-radius: 999px; }
+  .pct { font-size: 32px; font-weight: 900; color: var(--ink); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .status { min-height: 26px; margin-bottom: 10px; }
+  .error-box {
+    background: #fff0f3; border: 2px solid #ffc2d2; color: #b0204f;
+    border-radius: 16px; padding: 14px; margin: 10px 0 18px; font-weight: 700; line-height: 1.45;
+  }
+
+  /* Kaçan buton */
+  .arena {
+    position: relative; height: 280px; border: 3px dashed #e3d8f2; border-radius: 18px;
+    overflow: hidden; margin-top: 6px; background: #fbf8ff;
+  }
+  #runBtn {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    white-space: nowrap; transition: left .18s ease-out, top .18s ease-out, background .2s;
+  }
+  #runBtn.moved { transform: none; }
+  #runBtn.moved:active { transform: translateY(4px); }
+  .counter { font-size: 13px; color: #9a8db0; margin-top: 10px; }
+
+  /* Güvenlik kontrolü */
+  .check {
+    display: flex; align-items: center; gap: 12px; justify-content: flex-start;
+    border: 2px solid #e3d8f2; border-radius: 14px; padding: 14px 16px;
+    font-size: 18px; font-weight: 700; cursor: pointer; margin-bottom: 18px; text-align: left;
+    user-select: none; -webkit-user-select: none;
+  }
+  .check input { width: 26px; height: 26px; accent-color: var(--green); cursor: pointer; }
+  .check .logo { margin-left: auto; font-size: 24px; }
+  .age-input {
+    width: 120px; font: inherit; font-size: 30px; font-weight: 900; text-align: center;
+    border: 3px solid #e3d8f2; border-radius: 14px; padding: 8px; margin: 0 auto 16px; display: block;
+    color: var(--ink);
+  }
+  .age-input:focus { outline: none; border-color: var(--purple); }
+  [hidden] { display: none !important; }
+
+  /* Pasta */
+  .cake-wrap { margin: 18px auto 20px; width: 300px; max-width: 100%; }
+  .candles {
+    display: flex; justify-content: center; align-items: flex-end; gap: 2px;
+    height: 78px; position: relative; z-index: 2; margin-bottom: -6px;
+  }
+  .candle {
+    position: relative; width: 22px; height: 78px;
+    display: flex; align-items: flex-end; justify-content: center; cursor: pointer;
+  }
+  .candle .stick {
+    width: 9px; height: 42px; border-radius: 3px 3px 1px 1px;
+    background: repeating-linear-gradient(135deg, #fff 0 5px, #ff7aa5 5px 10px);
+    box-shadow: inset -2px 0 0 rgba(0,0,0,.08);
+  }
+  .candle .flame {
+    position: absolute; bottom: 42px; left: 50%; width: 12px; height: 22px; margin-left: -6px;
+    background: radial-gradient(ellipse at 50% 75%, #fff8c4 0 22%, #ffc93c 45%, #ff7a1a 80%);
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    box-shadow: 0 0 14px 5px rgba(255, 190, 60, .55);
+    transform-origin: 50% 100%;
+    animation: flicker .18s ease-in-out infinite alternate;
+  }
+  @keyframes flicker {
+    from { transform: rotate(-3deg) scaleY(1); }
+    to   { transform: rotate(3deg) scaleY(1.1); }
+  }
+  .candle.out .flame { display: none; }
+  .candle .smoke {
+    position: absolute; bottom: 44px; left: 50%; width: 8px; height: 8px; margin-left: -4px;
+    border-radius: 50%; background: rgba(140, 140, 150, .6); opacity: 0;
+  }
+  .candle.out .smoke { animation: smoke 1.1s ease-out forwards; }
+  @keyframes smoke {
+    0% { opacity: .8; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-40px) scale(3.5); }
+  }
+  .layer { margin: 0 auto; position: relative; }
+  .layer.top {
+    width: 84%; height: 58px; border-radius: 14px 14px 6px 6px;
+    background: #ffd6e5;
+  }
+  .layer.top::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22px; border-radius: 14px 14px 0 0;
+    background: radial-gradient(circle at 10px 18px, #fff 9px, transparent 10px) 0 0 / 20px 30px repeat-x, #fff;
+    background-clip: padding-box;
+    -webkit-mask: linear-gradient(#000 0 14px, transparent 14px), radial-gradient(circle at 10px 12px, #000 9px, transparent 10px) 0 0 / 20px 30px repeat-x;
+            mask: linear-gradient(#000 0 14px, transparent 14px), radial-gradient(circle at 10px 12px, #000 9px, transparent 10px) 0 0 / 20px 30px repeat-x;
+  }
+  .layer.bottom {
+    width: 100%; height: 74px; border-radius: 10px 10px 8px 8px;
+    background: linear-gradient(#8a5a44, #6e4433);
+    display: flex; align-items: center; justify-content: center;
+    color: #ffd6e5; font-weight: 900; font-size: 20px; letter-spacing: .5px;
+  }
+  .layer.bottom::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px;
+    -webkit-mask: linear-gradient(#000 0 8px, transparent 8px), radial-gradient(circle at 12px 8px, #000 8px, transparent 9px) 0 0 / 24px 30px repeat-x;
+            mask: linear-gradient(#000 0 8px, transparent 8px), radial-gradient(circle at 12px 8px, #000 8px, transparent 9px) 0 0 / 24px 30px repeat-x;
+    background: #ffd6e5; border-radius: 10px 10px 0 0;
+  }
+  .plate { width: 112%; margin-left: -6%; height: 14px; border-radius: 999px; background: #e9e4f0; }
+
+  /* Final */
+  .rainbow {
+    font-size: 30px;
+    background: linear-gradient(90deg, #ff4f87, #ff9a3c, #ffc93c, #22c07a, #3c9bff, #7b5cd6, #ff4f87);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: slide 3s linear infinite;
+  }
+  @keyframes slide { to { background-position: 200% center; } }
+  .age-badge {
+    width: 96px; height: 96px; margin: 4px auto 18px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--yellow), var(--pink));
+    color: #fff; font-size: 48px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 0 #c2305f; animation: bounce 1.2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .letter { text-align: left; background: #fdf8ff; border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+  .letter p { margin-bottom: 12px; color: var(--ink); }
+  .letter p:last-child { margin-bottom: 0; }
+  .sign { text-align: right; font-weight: 800; color: var(--pink); font-style: italic; }
+  .ps { font-size: 14px; color: #9a8db0; margin: 0 0 18px; }
+</style>
+</head>
+<body>
+
+<div id="balloons"></div>
+<canvas id="confetti"></canvas>
+
+<!-- 1. Giriş -->
+<section class="stage active" id="s-intro">
+  <div class="big wobble">🎁</div>
+  <h1><span data-name></span>, sana bir hediye var!</h1>
+  <p>Bugün senin günün. Senin için özel bir şey hazırladım. Açmaya hazır mısın?</p>
+  <button class="btn" id="openBtn">🎁 Hediyeyi Aç</button>
+  <p class="small">🔊 Sesi açmayı unutma</p>
+</section>
+
+<!-- 2. Sahte yükleme -->
+<section class="stage" id="s-loading">
+  <div class="big">📦</div>
+  <h1>Hediye yükleniyor...</h1>
+  <div class="pct" id="pct">0%</div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <p class="status" id="status">Hazırlanıyor...</p>
+  <div class="error-box" id="errBox" hidden></div>
+  <button class="btn" id="retryBtn" hidden>🔄 Tekrar Dene</button>
+  <button class="btn green" id="loadNext" hidden>Devam ➜</button>
+</section>
+
+<!-- 3. Kaçan buton -->
+<section class="stage" id="s-run">
+  <h1>Hediyeni al! 🎁</h1>
+  <p id="runMsg">Tek yapman gereken butona basmak. Çok kolay 😇</p>
+  <div class="arena" id="arena">
+    <button class="btn" id="runBtn">🎁 Hediyemi Al</button>
+  </div>
+  <div class="counter" id="runCount"></div>
+</section>
+
+<!-- 4. Güvenlik kontrolü -->
+<section class="stage" id="s-captcha">
+  <div class="big">🔒</div>
+  <h1>Güvenlik Kontrolü</h1>
+  <p id="capMsg">Bu hediyeyi sadece gerçek <b data-name></b> açabilir. Kanıtla bakalım.</p>
+
+  <label class="check" id="robotLabel">
+    <input type="checkbox" id="robot"> Ben robot değilim <span class="logo">🤖</span>
+  </label>
+
+  <div id="ageBox" hidden>
+    <p style="margin-bottom:10px"><b>Kaç yaşına giriyorsun?</b></p>
+    <input class="age-input" id="ageIn" type="number" inputmode="numeric" min="1" max="120" placeholder="?">
+    <button class="btn" id="ageBtn">Onayla</button>
+  </div>
+
+  <div id="sureBox" hidden>
+    <div class="row">
+      <button class="btn green" id="yesBtn">Evet</button>
+      <button class="btn gray" id="noBtn">Hayır</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Pasta -->
+<section class="stage" id="s-cake">
+  <h1>Son adım: Mumları söndür! 🎂</h1>
+  <p id="cakeMsg"><span data-age></span> mum var. Mumlara dokunarak ya da mikrofona üfleyerek söndür.</p>
+  <div class="cake-wrap">
+    <div class="candles" id="candles"></div>
+    <div class="layer top"></div>
+    <div class="layer bottom">🎉 <span data-age style="margin:0 6px"></span> 🎉</div>
+    <div class="plate"></div>
+  </div>
+  <button class="btn gray small-btn" id="micBtn">🎤 Mikrofona üfleyerek söndür</button>
+</section>
+
+<!-- 6. Kutlama -->
+<section class="stage" id="s-final">
+  <div class="big">🥳</div>
+  <h1 class="rainbow">İyi ki doğdun <span data-name></span>!</h1>
+  <div class="age-badge" data-age></div>
+  <div class="letter">
+    <p>Yıllardır seni ragebaitliyorum ve fark ettin mi bilmiyorum ama... <b>bu sayfanın tamamı da bir ragebaitti</b> 😂</p>
+    <p>Ama şaka bir yana: iyi ki varsın, iyi ki arkadaşımsın. <span data-age></span> yaşın sana çok yakışsın. Yeni yaşında hep gül, hep kazan, hep eğlen.</p>
+    <p>Sinirlenmek hariç. O benim işim 😎</p>
+    <p class="sign" id="signature"></p>
+  </div>
+  <p class="ps">P.S. Seneye daha zor bir sayfa hazırlayacağım. Şimdiden hazırlan.</p>
+  <div class="row">
+    <button class="btn green small-btn" id="songBtn">🎵 Şarkıyı çal</button>
+    <button class="btn small-btn" id="restartBtn">🔁 Bir daha sinirlen</button>
+  </div>
+</section>
+
+<script>
+/* ======= Buradan kişiselleştirebilirsin ======= */
+const CONFIG = {
+  name: "Alimete",
+  age: 12,
+  from: "— Seni en çok sinir eden arkadaşın"
+};
+/* ============================================== */
+
+const $ = (s) => document.querySelector(s);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = CONFIG.name));
+document.querySelectorAll("[data-age]").forEach((el) => (el.textContent = CONFIG.age));
+$("#signature").textContent = CONFIG.from;
+
+/* ---------- Sahne geçişi ---------- */
+function show(id) {
+  document.querySelectorAll(".stage").forEach((s) => s.classList.remove("active"));
+  const el = document.getElementById(id);
+  void el.offsetWidth;
+  el.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function shake(el) {
+  el.classList.remove("shake");
+  void el.offsetWidth;
+  el.classList.add("shake");
+}
+
+/* ---------- Ses ---------- */
+let actx = null;
+function audio() {
+  if (!actx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    actx = new AC();
+  }
+  if (actx.state === "suspended") actx.resume();
+  return actx;
+}
+function tone(freq, dur, type = "sine", vol = 0.15, when = 0) {
+  const ctx = audio();
+  if (!ctx) return;
+  const t = ctx.currentTime + when;
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(ctx.destination);
+  o.start(t);
+  o.stop(t + dur + 0.05);
+}
+const sfx = {
+  boing() {
+    const ctx = audio(); if (!ctx) return;
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "square";
+    o.frequency.setValueAtTime(700, t);
+    o.frequency.exponentialRampToValueAtTime(180, t + 0.18);
+    g.gain.setValueAtTime(0.08, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.22);
+  },
+  buzz() { tone(110, 0.35, "sawtooth", 0.12); tone(104, 0.35, "sawtooth", 0.12); },
+  ok() { tone(660, 0.12, "triangle", 0.15); tone(880, 0.18, "triangle", 0.15, 0.1); },
+  puff() { tone(300, 0.08, "triangle", 0.06); }
+};
+
+function playSong() {
+  const ctx = audio();
+  if (!ctx) return;
+  const N = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+  const song = [
+    ["G4", .75], ["G4", .25], ["A4", 1], ["G4", 1], ["C5", 1], ["B4", 2],
+    ["G4", .75], ["G4", .25], ["A4", 1], ["G4", 1], ["D5", 1], ["C5", 2],
+    ["G4", .75], ["G4", .25], ["G5", 1], ["E5", 1], ["C5", 1], ["B4", 1], ["A4", 2],
+    ["F5", .75], ["F5", .25], ["E5", 1], ["C5", 1], ["D5", 1], ["C5", 3]
+  ];
+  const beat = 0.42;
+  let when = 0.1;
+  for (const [n, d] of song) {
+    tone(N[n], d * beat * 0.95, "triangle", 0.18, when);
+    tone(N[n] / 2, d * beat * 0.95, "sine", 0.06, when);
+    when += d * beat;
+  }
+}
+
+/* ---------- Arka plan balonları ---------- */
+(function balloons() {
+  const box = $("#balloons");
+  const items = ["🎈", "🎈", "🎈", "🎉", "⭐", "🎈"];
+  for (let i = 0; i < 10; i++) {
+    const b = document.createElement("span");
+    b.className = "balloon";
+    b.textContent = items[i % items.length];
+    b.style.left = Math.random() * 95 + "%";
+    b.style.animationDuration = 12 + Math.random() * 10 + "s";
+    b.style.animationDelay = -Math.random() * 20 + "s";
+    b.style.fontSize = 28 + Math.random() * 26 + "px";
+    box.appendChild(b);
+  }
+})();
+
+/* ---------- Konfeti ---------- */
+const confetti = (() => {
+  const c = $("#confetti"), ctx = c.getContext("2d");
+  let parts = [], running = false, until = 0;
+  const colors = ["#ff4f87", "#ffc93c", "#22c07a", "#3c9bff", "#7b5cd6", "#ff9a3c"];
+  function resize() {
+    c.width = innerWidth * devicePixelRatio;
+    c.height = innerHeight * devicePixelRatio;
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  }
+  addEventListener("resize", resize); resize();
+  function spawn(n, burst) {
+    for (let i = 0; i < n; i++) {
+      parts.push({
+        x: burst ? innerWidth / 2 : Math.random() * innerWidth,
+        y: burst ? innerHeight / 3 : -20,
+        vx: burst ? (Math.random() - 0.5) * 16 : (Math.random() - 0.5) * 2,
+        vy: burst ? -Math.random() * 14 - 2 : Math.random() * 2 + 2,
+        s: 6 + Math.random() * 6,
+        r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+        col: colors[(Math.random() * colors.length) | 0]
+      });
+    }
+  }
+  function frame() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    if (Date.now() < until) spawn(3, false);
+    parts.forEach((p) => {
+      p.vy += 0.25; p.vx *= 0.99; p.vy = Math.min(p.vy, 6);
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      ctx.restore();
+    });
+    parts = parts.filter((p) => p.y < innerHeight + 30);
+    if (parts.length || Date.now() < until) requestAnimationFrame(frame);
+    else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  return function fire(ms = 5000) {
+    spawn(160, true);
+    until = Date.now() + ms;
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  };
+})();
+
+/* ---------- 1. Giriş ---------- */
+$("#openBtn").addEventListener("click", () => {
+  audio();
+  sfx.ok();
+  show("s-loading");
+  runLoading(1);
+});
+
+/* ---------- 2. Sahte yükleme ---------- */
+function animateTo(from, to, ms, onStep) {
+  return new Promise((resolve) => {
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min(1, (now - start) / ms);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const v = from + (to - from) * eased;
+      onStep(v);
+      if (t < 1) requestAnimationFrame(step); else resolve();
+    }
+    requestAnimationFrame(step);
+  });
+}
+function setPct(v) {
+  $("#fill").style.width = v + "%";
+  $("#pct").textContent = Math.floor(v) + "%";
+}
+async function runLoading(attempt) {
+  $("#errBox").hidden = true;
+  $("#retryBtn").hidden = true;
+  $("#loadNext").hidden = true;
+  const status = $("#status");
+  if (attempt === 1) {
+    const msgs = ["Hediye paketleniyor... 📦", "Kurdele bağlanıyor... 🎀", "Neredeyse bitti... ⏳", "Son bir saniye..."];
+    let i = 0;
+    status.textContent = msgs[0];
+    const iv = setInterval(() => { i = Math.min(i + 1, msgs.length - 1); status.textContent = msgs[i]; }, 1100);
+    await animateTo(0, 99, 4200, setPct);
+    await sleep(1800);
+    status.textContent = "Hâlâ son bir saniye... 🙂";
+    await sleep(1800);
+    clearInterval(iv);
+    status.textContent = "";
+    sfx.buzz();
+    shake($("#s-loading"));
+    $("#errBox").innerHTML = "❌ HATA!<br>Hediye yüklenemedi.<br>Sebep: Sabırsız kullanıcı tespit edildi 😂";
+    $("#errBox").hidden = false;
+    $("#retryBtn").hidden = false;
+  } else if (attempt === 2) {
+    status.textContent = "Baştan başlıyoruz... 🙃";
+    await animateTo(99, 0, 1500, setPct);
+    await sleep(500);
+    status.textContent = "Bu sefer hızlı, söz 🤞";
+    await animateTo(0, 100, 1600, setPct);
+    sfx.ok();
+    status.innerHTML = "✅ Yüklendi!<br><small>(Ama hediyeyi almak o kadar kolay değil 😏)</small>";
+    $("#loadNext").hidden = false;
+  }
+}
+$("#retryBtn").addEventListener("click", () => runLoading(2));
+$("#loadNext").addEventListener("click", () => { show("s-run"); resetRunBtn(); });
+
+/* ---------- 3. Kaçan buton ---------- */
+const DODGES = 8;
+const dodgeMsgs = [
+  "Hop! Kaçtı 😜",
+  "Yavaş ol biraz 😂",
+  "Az kaldı... (değil)",
+  "Sinirlendin mi? 🤭",
+  "Bu buton seni sevmiyor galiba",
+  "Parmakların mı yavaş, buton mu hızlı? 🤔",
+  "Son bir kere dene... belki 😏",
+  "Tamam tamam, acıdım sana 😌 Şimdi basabilirsin."
+];
+let dodges = 0, lastDodge = 0;
+const runBtn = $("#runBtn"), arena = $("#arena");
+function resetRunBtn() {
+  dodges = 0;
+  runBtn.classList.remove("moved", "green");
+  runBtn.style.left = ""; runBtn.style.top = "";
+  runBtn.textContent = "🎁 Hediyemi Al";
+  $("#runMsg").textContent = "Tek yapman gereken butona basmak. Çok kolay 😇";
+  $("#runCount").textContent = "";
+}
+function dodge() {
+  if (dodges >= DODGES) return;
+  const now = Date.now();
+  if (now - lastDodge < 120) return;
+  lastDodge = now;
+  dodges++;
+  sfx.boing();
+  const aw = arena.clientWidth, ah = arena.clientHeight;
+  const bw = runBtn.offsetWidth, bh = runBtn.offsetHeight;
+  const cur = runBtn.getBoundingClientRect(), ar = arena.getBoundingClientRect();
+  const cx = cur.left - ar.left, cy = cur.top - ar.top;
+  let x, y, tries = 0;
+  do {
+    x = Math.random() * Math.max(0, aw - bw - 8) + 4;
+    y = Math.random() * Math.max(0, ah - bh - 8) + 4;
+    tries++;
+  } while (Math.hypot(x - cx, y - cy) < 110 && tries < 30);
+  runBtn.classList.add("moved");
+  runBtn.style.left = x + "px";
+  runBtn.style.top = y + "px";
+  $("#runMsg").textContent = dodgeMsgs[dodges - 1];
+  $("#runCount").textContent = dodges < DODGES ? `Deneme: ${dodges}` : "";
+  if (dodges >= DODGES) {
+    runBtn.classList.add("green");
+    runBtn.textContent = "🎁 Tamam, al hadi";
+  }
+}
+runBtn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") dodge(); });
+runBtn.addEventListener("pointerdown", (e) => {
+  if (dodges < DODGES) { e.preventDefault(); dodge(); }
+});
+runBtn.addEventListener("click", () => {
+  if (dodges < DODGES) { dodge(); return; }
+  if (Date.now() - lastDodge < 450) return;
+  sfx.ok();
+  show("s-captcha");
+  resetCaptcha();
+});
+
+/* ---------- 4. Güvenlik kontrolü ---------- */
+let robotTries = 0, sureStep = 0;
+const sureQs = [
+  () => `${CONFIG.age} mü? Emin misin? Daha küçük gösteriyorsun 🤨`,
+  () => "Kesin mi? Son kararın mı? 🧐",
+  () => "Yemin et 😤"
+];
+const sureYes = ["Evet eminim", "Evet!!!", "Yemin ederim 😤"];
+function resetCaptcha() {
+  robotTries = 0; sureStep = 0;
+  $("#robot").checked = false;
+  $("#robot").disabled = false;
+  $("#robotLabel").hidden = false;
+  $("#ageBox").hidden = true;
+  $("#sureBox").hidden = true;
+  $("#ageIn").value = "";
+  $("#capMsg").innerHTML = `Bu hediyeyi sadece gerçek <b>${CONFIG.name}</b> açabilir. Kanıtla bakalım.`;
+}
+$("#robot").addEventListener("change", async (e) => {
+  if (!e.target.checked) return;
+  robotTries++;
+  if (robotTries === 1) {
+    e.target.disabled = true;
+    await sleep(800);
+    e.target.checked = false;
+    e.target.disabled = false;
+    sfx.buzz();
+    shake($("#s-captcha"));
+    $("#capMsg").textContent = "🤖 Hmm... çok robot gibi tıkladın. Bir daha dene, ama daha insan gibi.";
+  } else {
+    sfx.ok();
+    e.target.disabled = true;
+    $("#capMsg").textContent = "Tamam, robot değilsin galiba. Son bir soru:";
+    $("#ageBox").hidden = false;
+    setTimeout(() => $("#ageIn").focus(), 50);
+  }
+});
+function checkAge() {
+  const v = parseInt($("#ageIn").value, 10);
+  if (isNaN(v)) { $("#capMsg").textContent = "Bir sayı yazman lazım 🙄"; shake($("#s-captcha")); return; }
+  if (v !== CONFIG.age) {
+    sfx.buzz();
+    shake($("#s-captcha"));
+    if (v === CONFIG.age - 1) $("#capMsg").textContent = "O geçen seneydi 😂 Bir daha dene.";
+    else if (v > CONFIG.age) $("#capMsg").textContent = "O kadar büyük değilsin 😂 Bir daha dene.";
+    else $("#capMsg").textContent = "Yanlış! Kendi yaşını bile bilmiyor musun? 😂";
+    return;
+  }
+  $("#ageBox").hidden = true;
+  $("#robotLabel").hidden = true;
+  sureStep = 0;
+  askSure();
+}
+function askSure() {
+  $("#capMsg").textContent = sureQs[sureStep]();
+  $("#yesBtn").textContent = sureYes[sureStep];
+  $("#sureBox").hidden = false;
+}
+$("#ageBtn").addEventListener("click", checkAge);
+$("#ageIn").addEventListener("keydown", (e) => { if (e.key === "Enter") checkAge(); });
+$("#yesBtn").addEventListener("click", async () => {
+  sureStep++;
+  if (sureStep < sureQs.length) { sfx.boing(); askSure(); return; }
+  $("#sureBox").hidden = true;
+  sfx.ok();
+  $("#capMsg").textContent = "Tamam, inandım. Geçebilirsin 😌";
+  await sleep(1300);
+  show("s-cake");
+  buildCandles();
+});
+$("#noBtn").addEventListener("click", () => {
+  sfx.buzz();
+  shake($("#s-captcha"));
+  $("#capMsg").textContent = "O zaman neden yazdın? 😂 Bir daha soruyorum: " + sureQs[sureStep]();
+});
+
+/* ---------- 5. Pasta ---------- */
+let lit = 0, relit = false, celebrated = false;
+function buildCandles() {
+  const box = $("#candles");
+  box.innerHTML = "";
+  lit = CONFIG.age; relit = false; celebrated = false;
+  $("#cakeMsg").innerHTML = `${CONFIG.age} mum var. Mumlara dokunarak ya da mikrofona üfleyerek söndür.`;
+  const w = Math.max(14, Math.min(22, Math.floor(280 / CONFIG.age)));
+  for (let i = 0; i < CONFIG.age; i++) {
+    const c = document.createElement("div");
+    c.className = "candle";
+    c.style.width = w + "px";
+    c.innerHTML = '<div class="smoke"></div><div class="flame"></div><div class="stick"></div>';
+    c.style.height = (64 + (i % 2) * 10) + "px";
+    c.addEventListener("pointerdown", () => blowOut(c));
+    box.appendChild(c);
+  }
+}
+function blowOut(c) {
+  if (c.classList.contains("out") || celebrated) return;
+  c.classList.add("out");
+  sfx.puff();
+  lit--;
+  if (lit > 0) {
+    $("#cakeMsg").textContent = `${lit} mum kaldı 🔥`;
+  } else if (!relit) {
+    $("#cakeMsg").textContent = "Bitti! 🎉 ...";
+    setTimeout(relightOne, 1100);
+  } else {
+    celebrate();
+  }
+}
+function relightOne() {
+  relit = true;
+  const all = [...document.querySelectorAll(".candle")];
+  const c = all[(Math.random() * all.length) | 0];
+  c.classList.remove("out");
+  lit = 1;
+  sfx.buzz();
+  shake($("#s-cake"));
+  $("#cakeMsg").innerHTML = "Ha?! Biri tekrar yandı 😈<br><b>Sihirli mum!</b> Son ragebait, söz 😂";
+}
+function blowRandom() {
+  const on = [...document.querySelectorAll(".candle:not(.out)")];
+  if (on.length) blowOut(on[(Math.random() * on.length) | 0]);
+}
+
+/* Mikrofonla üfleme */
+let micStream = null, micRaf = 0;
+$("#micBtn").addEventListener("click", async () => {
+  if (micStream) return;
+  const ctx = audio();
+  if (!ctx || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    $("#cakeMsg").textContent = "Bu cihazda mikrofon çalışmıyor, dokunarak söndür 👆";
+    return;
+  }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (err) {
+    $("#cakeMsg").textContent = "Mikrofon izni verilmedi, dokunarak söndür 👆";
+    return;
+  }
+  $("#micBtn").textContent = "🎤 Dinliyorum... Üfle!";
+  const src = ctx.createMediaStreamSource(micStream);
+  const an = ctx.createAnalyser();
+  an.fftSize = 1024;
+  src.connect(an);
+  const data = new Uint8Array(an.fftSize);
+  let lastBlow = 0;
+  (function listen() {
+    an.getByteTimeDomainData(data);
+    let sum = 0;
+    for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; sum += v * v; }
+    const rms = Math.sqrt(sum / data.length);
+    const now = performance.now();
+    if (rms > 0.16 && now - lastBlow > 140) { lastBlow = now; blowRandom(); }
+    if (!celebrated) micRaf = requestAnimationFrame(listen);
+  })();
+});
+function stopMic() {
+  cancelAnimationFrame(micRaf);
+  if (micStream) micStream.getTracks().forEach((t) => t.stop());
+  micStream = null;
+  $("#micBtn").textContent = "🎤 Mikrofona üfleyerek söndür";
+}
+
+/* ---------- 6. Kutlama ---------- */
+async function celebrate() {
+  celebrated = true;
+  stopMic();
+  $("#cakeMsg").textContent = "Hepsi söndü! 🎉";
+  await sleep(700);
+  show("s-final");
+  confetti(6000);
+  playSong();
+}
+$("#songBtn").addEventListener("click", () => { playSong(); confetti(2500); });
+$("#restartBtn").addEventListener("click", () => {
+  setPct(0);
+  show("s-intro");
+});
+</script>
+</body>
+</html>
