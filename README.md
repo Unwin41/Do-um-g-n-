@@ -7,7 +7,7 @@ Tek dosyalık (`index.html`) bir doğum günü sürprizi. Önce trolleyip sonra 
 3. **Kaçan buton**: "Hediyemi al" butonu 8 kez kaçıyor.
 4. **Güvenlik kontrolü**: "Ben robot değilim" kutusu kendi kendine boşalıyor, "12 mi? Emin misin?" diye üç kez soruluyor, sonra "Alimete'nin olduğu tüm kareleri seç" deniyor. Aralarında başka kişiler de var; kedi seçilmeden geçilmiyor.
 5. **Pasta**: 12 mum, pastaya dokunarak ya da mikrofona üfleyerek söndürülüyor. Bir mum tekrar yanıyor.
-6. **Kutlama**: Konfeti, mesaj, "Arşivimden seçmeler" fotoğraf galerisi ve Spotify'dan gerçek doğum günü şarkıları.
+6. **Kutlama**: Konfeti, mesaj, "Arşivimden seçmeler" fotoğraf galerisi ve YouTube'dan gerçek doğum günü şarkıları.
 
 ## Kişiselleştirme
 
@@ -19,7 +19,7 @@ const CONFIG = {
   age: 12,
   from: "Seni en çok sinir eden arkadaşın",
   songs: [
-    { title: "İyi ki Doğdun · Can Bonomo", uri: "spotify:track:51qhFS6BXk6tTLVlzBVxWF" },
+    { title: "İyi ki Doğdun · Can Bonomo", id: "AYnojfDGgwI" },
     ...
   ]
 };
@@ -33,7 +33,7 @@ python3 tools/inline_images.py
 
 Böylece `index.html` tek başına açıldığında da fotoğraflar görünür.
 
-Başka bir şarkı eklemek için Spotify'da şarkıda **Paylaş → Şarkı bağlantısını kopyala** de. Bağlantıdaki `track/` sonrasındaki kodu `spotify:track:KOD` şeklinde yaz.
+Başka bir şarkı eklemek için YouTube'da videoyu aç; adresteki `watch?v=` sonrasındaki kodu `id` olarak yaz. Videonun "Paylaş → Yerleştir" seçeneğinin açık olması gerekir.
 
 ## Render'a yükleme
 

@@ -138,12 +138,14 @@
   [hidden] { display: none !important; }
 
   /* Pasta */
-  .cake-wrap { width: 288px; max-width: 100%; margin: 20px auto 24px; cursor: pointer; touch-action: manipulation; }
+  .cake-wrap { width: 300px; max-width: 100%; margin: 20px auto 24px; cursor: pointer; touch-action: manipulation; }
   .cake-wrap:focus-visible { outline-offset: 8px; border-radius: var(--r-ctl); }
-  .candles { display: flex; justify-content: center; align-items: flex-end; gap: 2px; height: 80px; position: relative; z-index: 2; margin-bottom: -4px; }
-  .candle { position: relative; width: 20px; display: flex; align-items: flex-end; justify-content: center; }
+  .cake-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .cake-svg text { font-family: inherit; }
+  .candles { display: flex; justify-content: center; align-items: flex-end; gap: 1px; width: 56%; height: 80px; margin: 0 auto -10.6%; position: relative; z-index: 2; }
+  .candle { position: relative; flex: 1 1 0; min-width: 0; max-width: 16px; display: flex; align-items: flex-end; justify-content: center; }
   .candle .stick {
-    width: 10px; height: 44px; border-radius: 2px 2px 0 0;
+    width: 8px; height: 44px; border-radius: 2px 2px 0 0;
     background: repeating-linear-gradient(135deg, #fff 0 4px, var(--accent) 4px 8px);
     border: 2px solid var(--ink);
   }
@@ -159,19 +161,6 @@
   .candle .smoke { position: absolute; bottom: 44px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: rgba(79, 71, 96, .45); opacity: 0; }
   .candle.out .smoke { animation: smoke 1s var(--ease) forwards; }
   @keyframes smoke { 0% { opacity: .8; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-40px) scale(3.5); } }
-  .layer { position: relative; margin: 0 auto; border: 3px solid var(--ink); }
-  .layer.top { width: 84%; height: 56px; border-radius: 6px 6px 0 0; background: var(--accent-soft); border-bottom: 0; }
-  .layer.bottom {
-    width: 100%; height: 72px; border-radius: 6px 6px 0 0; background: #7a4a36;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--accent-soft); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums;
-  }
-  .layer.bottom::before {
-    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: var(--accent-soft);
-    -webkit-mask: linear-gradient(#000 0 6px, transparent 6px), radial-gradient(circle at 12px 6px, #000 8px, transparent 9px) 0 0 / 24px 32px repeat-x;
-            mask: linear-gradient(#000 0 6px, transparent 6px), radial-gradient(circle at 12px 6px, #000 8px, transparent 9px) 0 0 / 24px 32px repeat-x;
-  }
-  .plate { width: 112%; margin-left: -6%; height: 16px; border: 3px solid var(--ink); border-radius: var(--r-ctl); background: var(--paper); }
 
   /* Kutlama */
   .age-badge {
@@ -186,7 +175,7 @@
   .sign { text-align: right; color: var(--accent); font-weight: 600; margin-top: 4px; }
   .ps { font-size: 14px; line-height: 20px; color: var(--text-2); text-align: left; margin: 4px 0 24px; }
 
-  /* Şarkılar (Spotify) */
+  /* Şarkılar (YouTube) */
   .songs { text-align: left; margin-bottom: 24px; }
   .songs-title { color: var(--ink); font-weight: 600; margin-bottom: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -199,8 +188,8 @@
   }
   .chip:hover { background: #f6efe8; }
   .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .player { border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; background: #282828; min-height: 158px; }
-  .player iframe { display: block; width: 100%; height: 152px; border: 0; }
+  .player { border: 3px solid var(--ink); border-radius: var(--r-ctl); overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+  .player iframe { display: block; width: 100%; height: 100%; border: 0; }
   .player-note { font-size: 14px; line-height: 20px; color: var(--text-2); margin: 8px 0 0; }
 
   /* Resimli güvenlik kontrolü */
@@ -305,9 +294,30 @@
   <p id="cakeMsg" aria-live="polite"></p>
   <div class="cake-wrap" id="cakeWrap" role="button" tabindex="0" aria-label="Bir mumu söndür">
     <div class="candles" id="candles"></div>
-    <div class="layer top"></div>
-    <div class="layer bottom"><span data-age></span></div>
-    <div class="plate"></div>
+    <svg class="cake-svg" viewBox="0 0 300 216" aria-hidden="true" focusable="false">
+      <g stroke="#1f1a2e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="154" cy="200" rx="140" ry="12" fill="#1f1a2e"/>
+        <ellipse cx="150" cy="196" rx="140" ry="12" fill="#fff"/>
+        <rect x="24" y="128" width="252" height="66" rx="8" fill="#7a4a36"/>
+        <rect x="34" y="138" width="8" height="50" rx="4" fill="#fff" opacity=".18" stroke="none"/>
+        <rect x="262" y="138" width="8" height="50" rx="4" fill="#1f1a2e" opacity=".2" stroke="none"/>
+        <g stroke="none"><rect x="40" y="176" width="8" height="3" rx="1.5" transform="rotate(20 44.0 177.5)" fill="#ffc93c" /><rect x="68" y="168" width="8" height="3" rx="1.5" transform="rotate(-30 72.0 169.5)" fill="#fff" /><rect x="96" y="178" width="8" height="3" rx="1.5" transform="rotate(40 100.0 179.5)" fill="#d6336c" /><rect x="208" y="172" width="8" height="3" rx="1.5" transform="rotate(-20 212.0 173.5)" fill="#ffc93c" /><rect x="236" y="180" width="8" height="3" rx="1.5" transform="rotate(35 240.0 181.5)" fill="#fff" /><rect x="262" y="170" width="8" height="3" rx="1.5" transform="rotate(-40 266.0 171.5)" fill="#ffd3e1" /><rect x="56" y="186" width="8" height="3" rx="1.5" transform="rotate(10 60.0 187.5)" fill="#ffd3e1" /><rect x="248" y="188" width="8" height="3" rx="1.5" transform="rotate(-15 252.0 189.5)" fill="#d6336c" /><rect x="118" y="188" width="8" height="3" rx="1.5" transform="rotate(25 122.0 189.5)" fill="#ffc93c" /><rect x="184" y="186" width="8" height="3" rx="1.5" transform="rotate(-35 188.0 187.5)" fill="#fff" /></g>
+        <text x="150" y="184" text-anchor="middle" font-size="24" font-weight="600" fill="#ffd3e1" stroke="none" data-age></text>
+        <path d="M24 136 Q24 128 32 128 H268 Q276 128 276 136 V146 L268 146 Q268 166 259 166 Q250 166 250 146 L236 146 Q236 156 229 156 Q222 156 222 146 L196 146 Q196 164 187 164 Q178 164 178 146 L152 146 Q152 154 145 154 Q138 154 138 146 L112 146 Q112 166 103 166 Q94 166 94 146 L72 146 Q72 156 65 156 Q58 156 58 146 L46 146 Q46 152 40 152 Q34 152 34 146 L24 146 Z" fill="#ffd3e1"/>
+        <rect x="44" y="72" width="212" height="56" rx="8" fill="#ff9fbf"/>
+        <path d="M44 100 Q57 112 70 100 T96 100 T122 100 T148 100 T174 100 T200 100 T226 100 T252 100" fill="none" stroke="#fff" stroke-width="5"/>
+        <circle cx="57" cy="106" r="4.5" fill="#ffc93c" stroke-width="2"/><circle cx="109" cy="106" r="4.5" fill="#ffc93c" stroke-width="2"/><circle cx="161" cy="106" r="4.5" fill="#ffc93c" stroke-width="2"/><circle cx="213" cy="106" r="4.5" fill="#ffc93c" stroke-width="2"/>
+        <rect x="54" y="80" width="8" height="30" rx="4" fill="#fff" opacity=".3" stroke="none"/>
+        <rect x="240" y="80" width="8" height="36" rx="4" fill="#1f1a2e" opacity=".16" stroke="none"/>
+        <circle cx="56" cy="128" r="8.5" fill="#fff"/><circle cx="73" cy="128" r="8.5" fill="#fff"/><circle cx="90" cy="128" r="8.5" fill="#fff"/><circle cx="107" cy="128" r="8.5" fill="#fff"/><circle cx="124" cy="128" r="8.5" fill="#fff"/><circle cx="141" cy="128" r="8.5" fill="#fff"/><circle cx="158" cy="128" r="8.5" fill="#fff"/><circle cx="175" cy="128" r="8.5" fill="#fff"/><circle cx="192" cy="128" r="8.5" fill="#fff"/><circle cx="209" cy="128" r="8.5" fill="#fff"/><circle cx="226" cy="128" r="8.5" fill="#fff"/><circle cx="243" cy="128" r="8.5" fill="#fff"/>
+        <rect x="62" y="24" width="176" height="48" rx="8" fill="#fff3dc"/>
+        <rect x="62" y="44" width="176" height="14" fill="#d6336c"/>
+        <circle cx="74" cy="51" r="1.8" fill="#fff" stroke="none"/><circle cx="88" cy="51" r="1.8" fill="#fff" stroke="none"/><circle cx="102" cy="51" r="1.8" fill="#fff" stroke="none"/><circle cx="116" cy="51" r="1.8" fill="#fff" stroke="none"/><circle cx="130" cy="51" r="1.8" fill="#fff" stroke="none"/><circle cx="144" cy="51" r="1.8" fill="#fff" stroke="none"/><circle cx="158" cy="51" r="1.8" fill="#fff" stroke="none"/><circle cx="172" cy="51" r="1.8" fill="#fff" stroke="none"/><circle cx="186" cy="51" r="1.8" fill="#fff" stroke="none"/><circle cx="200" cy="51" r="1.8" fill="#fff" stroke="none"/><circle cx="214" cy="51" r="1.8" fill="#fff" stroke="none"/>
+        <rect x="72" y="30" width="8" height="30" rx="4" fill="#fff" opacity=".5" stroke="none"/>
+        <rect x="224" y="30" width="8" height="34" rx="4" fill="#1f1a2e" opacity=".12" stroke="none"/>
+        <circle cx="70" cy="72" r="7" fill="#fff"/><circle cx="86" cy="72" r="7" fill="#fff"/><circle cx="102" cy="72" r="7" fill="#fff"/><circle cx="118" cy="72" r="7" fill="#fff"/><circle cx="134" cy="72" r="7" fill="#fff"/><circle cx="150" cy="72" r="7" fill="#fff"/><circle cx="166" cy="72" r="7" fill="#fff"/><circle cx="182" cy="72" r="7" fill="#fff"/><circle cx="198" cy="72" r="7" fill="#fff"/><circle cx="214" cy="72" r="7" fill="#fff"/><circle cx="230" cy="72" r="7" fill="#fff"/>
+      </g>
+    </svg>
   </div>
   <button class="btn secondary" id="micBtn">Mikrofonla söndür</button>
 </section>
@@ -332,8 +342,8 @@
   <div class="songs">
     <p class="songs-title">Senin için seçtiğim şarkılar</p>
     <div class="chips" id="chips"></div>
-    <div class="player" id="player"><div id="spotifyEmbed"></div></div>
-    <p class="player-note">Spotify'a giriş yaptıysan şarkının tamamı, yapmadıysan 30 saniyelik kısmı çalar</p>
+    <div class="player"><iframe id="ytFrame" title="Şarkı oynatıcı" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="player-note">Şarkı YouTube'dan çalar. Kendiliğinden başlamazsa videodaki oynat düğmesine bas</p>
   </div>
 
   <div class="row">
@@ -363,11 +373,11 @@ const CONFIG = {
   name: "Alimete",
   age: 12,
   from: "Seni en çok sinir eden arkadaşın",
-  /* Spotify şarkıları: ilk sıradaki kutlamada açılır */
+  /* Şarkılar (YouTube video kodu): ilk sıradaki kutlamada kendiliğinden başlar */
   songs: [
-    { title: "İyi ki Doğdun · Can Bonomo", uri: "spotify:track:51qhFS6BXk6tTLVlzBVxWF" },
-    { title: "İyi Ki Doğdun Osuruklu Kardeşim", uri: "spotify:track:5VxQSwnxms65IYuwYwV47O" },
-    { title: "İyi Ki Doğdun · Sevimli Dostlar", uri: "spotify:track:0bizqAZuJWjedHp5WxqBgt" }
+    { title: "İyi ki Doğdun · Can Bonomo", id: "AYnojfDGgwI" },
+    { title: "İyi ki Doğdun Mete", id: "BnwomdlIoHM" },
+    { title: "İyi Ki Doğdun Osuruklu Kardeşim", id: "poNRBm_XNqk" }
   ],
   /* Fotoğraflar: img/ klasöründeki dosya adları (uzantısız).
      "cat" resimli kontroldeki tuzak kare, "decoys" Alimete olmayan kişiler.
@@ -446,11 +456,11 @@ const sfx = {
   puff() { tone(300, 0.08, "triangle", 0.06); }
 };
 
-/* ---------- Spotify oynatıcı ---------- */
-let spotify = null, currentSong = 0, playWhenReady = false;
-function embedUrl(uri) {
-  const [, type, id] = uri.split(":");
-  return `https://open.spotify.com/embed/${type}/${id}?utm_source=generator`;
+/* ---------- Şarkı oynatıcı (YouTube) ---------- */
+let currentSong = 0;
+function songUrl(i, autoplay) {
+  const id = CONFIG.songs[i].id;
+  return `https://www.youtube.com/embed/${id}?rel=0&playsinline=1&modestbranding=1${autoplay ? "&autoplay=1" : ""}`;
 }
 function buildChips() {
   const box = $("#chips");
@@ -467,52 +477,11 @@ function buildChips() {
 function selectSong(i, play) {
   currentSong = i;
   [...$("#chips").children].forEach((c, j) => c.setAttribute("aria-pressed", j === i ? "true" : "false"));
-  const uri = CONFIG.songs[i].uri;
-  if (spotify && spotify.controller) {
-    spotify.controller.loadUri(uri);
-    if (play) spotify.controller.play();
-  } else {
-    const f = $("#player iframe");
-    if (f) f.src = embedUrl(uri);
-  }
+  $("#ytFrame").src = songUrl(i, play);
 }
-function playSong() {
-  if (spotify && spotify.controller) {
-    try { spotify.controller.play(); } catch (e) {}
-  } else {
-    playWhenReady = true;
-  }
-}
-/* Spotify iFrame API: kutlamada şarkıyı kendiliğinden başlatmayı dener */
-window.onSpotifyIframeApiReady = (IFrameAPI) => {
-  IFrameAPI.createController(
-    $("#spotifyEmbed"),
-    { uri: CONFIG.songs[currentSong].uri, width: "100%", height: 152 },
-    (controller) => {
-      spotify = { controller };
-      controller.addListener("ready", () => { if (playWhenReady) { playWhenReady = false; controller.play(); } });
-    }
-  );
-};
-/* API yüklenemezse sade gömülü oynatıcıya geç */
-function fallbackPlayer() {
-  if (spotify || $("#player iframe")) return;
-  const f = document.createElement("iframe");
-  f.src = embedUrl(CONFIG.songs[currentSong].uri);
-  f.title = "Spotify oynatıcı";
-  f.loading = "lazy";
-  f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-  $("#spotifyEmbed").replaceWith(f);
-}
-(function loadSpotify() {
-  buildChips();
-  const s = document.createElement("script");
-  s.src = "https://open.spotify.com/embed/iframe-api/v1";
-  s.async = true;
-  s.onerror = fallbackPlayer;
-  document.head.appendChild(s);
-  setTimeout(() => { if (!spotify) fallbackPlayer(); }, 8000);
-})();
+function playSong() { selectSong(0, true); }
+function stopSong() { $("#ytFrame").src = "about:blank"; }
+buildChips();
 
 /* ---------- Konfeti (yalnızca kutlamada) ---------- */
 const confetti = (() => {
@@ -824,11 +793,9 @@ function buildCandles() {
   box.innerHTML = "";
   lit = CONFIG.age; relit = false; celebrated = false;
   $("#cakeMsg").textContent = `${CONFIG.age} mum var. Pastaya dokun ya da mikrofona üfle.`;
-  const w = Math.max(12, Math.min(20, Math.floor(264 / CONFIG.age)));
   for (let i = 0; i < CONFIG.age; i++) {
     const c = document.createElement("div");
     c.className = "candle";
-    c.style.width = w + "px";
     c.style.height = (64 + (i % 2) * 8) + "px";
     c.innerHTML = '<div class="smoke"></div><div class="flame"></div><div class="stick"></div>';
     box.appendChild(c);
@@ -928,7 +895,7 @@ async function celebrate() {
   playSong();
 }
 $("#restartBtn").addEventListener("click", () => {
-  if (spotify && spotify.controller) { try { spotify.controller.pause(); } catch (e) {} }
+  stopSong();
   setPct(0);
   show("s-intro");
 });
