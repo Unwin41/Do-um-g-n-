@@ -7,27 +7,25 @@
 <meta name="description" content="Sana özel bir hediye var. Aç bakalım.">
 <meta property="og:title" content="Alimete için bir sürpriz">
 <meta property="og:description" content="Sana özel bir hediye var. Aç bakalım.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect x=%223%22 y=%2211%22 width=%2226%22 height=%2218%22 rx=%223%22 fill=%22%23d6336c%22/><rect x=%2213.5%22 y=%2211%22 width=%225%22 height=%2218%22 fill=%22%23ffc93c%22/><circle cx=%2211%22 cy=%227%22 r=%223.5%22 fill=%22none%22 stroke=%22%23ffc93c%22 stroke-width=%223%22/><circle cx=%2221%22 cy=%227%22 r=%223.5%22 fill=%22none%22 stroke=%22%23ffc93c%22 stroke-width=%223%22/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect x=%223%22 y=%2210%22 width=%2226%22 height=%2219%22 rx=%222%22 fill=%22%23d6336c%22 stroke=%22%231f1a2e%22 stroke-width=%222%22/><rect x=%2213%22 y=%2210%22 width=%226%22 height=%2219%22 fill=%22%23ffc93c%22/><circle cx=%2211%22 cy=%227%22 r=%224%22 fill=%22%23ffc93c%22 stroke=%22%231f1a2e%22 stroke-width=%222%22/><circle cx=%2221%22 cy=%227%22 r=%224%22 fill=%22%23ffc93c%22 stroke=%22%231f1a2e%22 stroke-width=%222%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
 <style>
-  /* Yön: muzip, sıcak, biraz kaotik. Dünya: doğum günü masası.
-     Sakin, sıcak nötr yüzeyler. Renk yalnızca hediye kutusunda, pastada ve yaş rakamında. */
+  /* Çıkartma görünümü: krem zemin, mürekkep kenarlık, sert gölge, tek ahududu rengi */
   :root {
-    --bg: #f6eee5;
-    --card: #ffffff;
-    --raised: #f4ede5;
-    --line: rgba(31, 27, 22, .10);
-    --text: #1f1b16;
-    --text-2: #5e554a;
-    --muted: #7b7266;
+    --ink: #1f1a2e;
+    --text-2: #4f4760;
+    --paper: #fff;
+    --bg: #ffe8d6;
+    --dot: #f5cfb3;
     --accent: #d6336c;
     --accent-hover: #bf2a5e;
+    --accent-soft: #ffd3e1;
+    --yellow: #ffc93c;
     --error: #b42318;
-    --gold: #ffc93c;
-    --r-card: 16px;
-    --r-ctl: 10px;
+    --r-card: 8px;
+    --r-ctl: 6px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,8 +33,10 @@
   body {
     font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-optical-sizing: auto;
-    background: var(--bg);
-    color: var(--text);
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1.4px, transparent 1.6px);
+    background-size: 24px 24px;
+    color: var(--ink);
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
@@ -54,10 +54,10 @@
     display: none;
     position: relative;
     width: 100%; max-width: 440px;
-    background: var(--card);
-    border: 1px solid var(--line);
+    background: var(--paper);
+    border: 3px solid var(--ink);
     border-radius: var(--r-card);
-    box-shadow: 0 8px 24px rgba(31, 27, 22, .06);
+    box-shadow: 8px 8px 0 var(--ink);
     padding: 32px 24px 28px;
     text-align: center;
   }
@@ -66,147 +66,141 @@
   .shake { animation: shake .36s var(--ease) !important; }
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); }
+    25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-4px); }
   }
 
-  h1 { font-size: 28px; line-height: 1.15; font-weight: 500; margin-bottom: 12px; }
+  h1 { font-size: 28px; line-height: 1.15; font-weight: 600; margin-bottom: 12px; }
   p { font-size: 17px; line-height: 1.5; color: var(--text-2); margin-bottom: 20px; }
-  .note { font-size: 14px; line-height: 20px; color: var(--muted); margin: 16px 0 0; }
+  .note { font-size: 14px; line-height: 20px; color: var(--text-2); margin: 16px 0 0; }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 48px; padding: 12px 20px;
-    border: 1px solid transparent; border-radius: var(--r-ctl);
-    font: inherit; font-size: 17px; font-weight: 500;
+    border: 3px solid var(--ink); border-radius: var(--r-ctl);
+    font: inherit; font-size: 17px; font-weight: 600;
     background: var(--accent); color: #fff; cursor: pointer;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, .08);
-    transition: background-color .15s var(--ease), transform .15s var(--ease);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: background-color .15s var(--ease), transform .12s var(--ease), box-shadow .12s var(--ease);
     touch-action: manipulation;
     user-select: none; -webkit-user-select: none;
   }
   .btn:hover { background-color: var(--accent-hover); }
-  .btn:active { transform: scale(.97); }
-  .btn.secondary { background: var(--raised); color: var(--text); border-color: var(--line); box-shadow: none; }
-  .btn.secondary:hover { background: #ece3d8; }
-  .btn.dark { background: var(--text); }
-  .btn.dark:hover { background: #3a332b; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+  .btn.secondary { background: var(--paper); color: var(--ink); }
+  .btn.secondary:hover { background: #f6efe8; }
+  .btn.dark { background: var(--ink); }
+  .btn.dark:hover { background: #352e47; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-  /* Parlak an 1: hediye kutusu */
+  /* Hediye kutusu */
   .gift { position: relative; width: 128px; height: 120px; margin: 0 auto 24px; }
-  .gift::after {
-    content: ""; position: absolute; left: 8px; right: 8px; bottom: -8px; height: 16px;
-    background: radial-gradient(closest-side, rgba(31, 27, 22, .16), transparent);
-  }
-  .gift .box, .gift .lid { position: absolute; border-radius: 4px; z-index: 1; }
-  .gift .box {
-    bottom: 0; left: 12px; width: 104px; height: 72px;
-    background: linear-gradient(90deg, #d6336c 0 62%, #c22b61 62%);
-  }
-  .gift .lid {
-    top: 28px; left: 4px; width: 120px; height: 28px; z-index: 2;
-    background: linear-gradient(90deg, #e2467c 0 62%, #d0386d 62%);
-    box-shadow: 0 4px 6px -2px rgba(31, 27, 22, .2);
-  }
+  .gift .box, .gift .lid { position: absolute; background: var(--accent); border: 3px solid var(--ink); border-radius: 4px; }
+  .gift .box { bottom: 0; left: 12px; width: 104px; height: 72px; }
+  .gift .lid { top: 28px; left: 2px; width: 124px; height: 28px; z-index: 2; }
   .gift .box::before, .gift .lid::before {
-    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 20px; margin-left: -10px;
-    background: linear-gradient(90deg, #ffd35c 0 50%, #f0b72a 50%);
+    content: ""; position: absolute; top: -3px; bottom: -3px; left: 50%; width: 20px; margin-left: -10px;
+    background: var(--yellow); border-left: 3px solid var(--ink); border-right: 3px solid var(--ink);
   }
-  .gift .bow {
-    position: absolute; top: -20px; width: 32px; height: 24px;
-    border: 6px solid var(--gold); border-radius: 50%;
-  }
+  .gift .bow { position: absolute; top: -20px; width: 32px; height: 24px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 50%; }
   .gift .bow.l { left: calc(50% - 30px); transform: rotate(-20deg); }
   .gift .bow.r { left: calc(50% - 2px);  transform: rotate(20deg); }
-  .gift .knot { position: absolute; top: -8px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 4px; background: #f0b72a; }
 
   /* Yükleme çubuğu */
-  .pct { font-size: 48px; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
-  .bar { height: 12px; background: var(--raised); border-radius: var(--r-ctl); overflow: hidden; margin-bottom: 16px; }
+  .pct { font-size: 48px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  .bar { height: 28px; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--r-ctl); overflow: hidden; margin-bottom: 16px; }
   .fill { height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left center; }
   .status { min-height: 24px; margin-bottom: 12px; }
   .error { color: var(--error); font-size: 17px; line-height: 1.5; margin: 0 0 20px; }
-  .error b { font-weight: 600; }
 
   /* Kaçan buton */
-  .arena {
-    position: relative; height: 280px; margin-top: 8px;
-    background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-ctl);
-    overflow: hidden;
-  }
-  #runBtn {
-    position: absolute; left: 0; top: 0; white-space: nowrap;
-    transition: transform .18s var(--ease), background-color .15s var(--ease);
-  }
-  .counter { font-size: 14px; line-height: 20px; color: var(--muted); margin-top: 12px; min-height: 20px; font-variant-numeric: tabular-nums; }
+  .arena { position: relative; height: 280px; margin-top: 8px; background: #fff8f2; border: 3px dashed var(--ink); border-radius: var(--r-ctl); overflow: hidden; }
+  #runBtn { position: absolute; left: 0; top: 0; white-space: nowrap; transition: transform .18s var(--ease), background-color .15s var(--ease); }
+  .counter { font-size: 14px; line-height: 20px; color: var(--text-2); margin-top: 12px; min-height: 20px; font-variant-numeric: tabular-nums; }
 
   /* Güvenlik kontrolü */
   .check {
     display: flex; align-items: center; gap: 12px;
     min-height: 56px; padding: 12px 16px; margin-bottom: 20px;
-    background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-ctl);
-    font-size: 17px; cursor: pointer; text-align: left;
+    border: 3px solid var(--ink); border-radius: var(--r-ctl);
+    font-size: 17px; font-weight: 500; cursor: pointer; text-align: left;
     user-select: none; -webkit-user-select: none;
   }
   .check input { width: 24px; height: 24px; accent-color: var(--accent); cursor: pointer; flex: none; }
-  .ask { color: var(--text); margin-bottom: 12px; }
+  .ask { color: var(--ink); font-weight: 600; margin-bottom: 12px; }
   .age-input {
     display: block; width: 128px; margin: 0 auto 16px; padding: 8px;
-    font: inherit; font-size: 32px; font-weight: 500; text-align: center; font-variant-numeric: tabular-nums;
-    color: var(--text); background: var(--raised);
-    border: 1px solid var(--line); border-radius: var(--r-ctl);
+    font: inherit; font-size: 32px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums;
+    color: var(--ink); background: var(--paper);
+    border: 3px solid var(--ink); border-radius: var(--r-ctl);
   }
   [hidden] { display: none !important; }
 
-  /* Parlak an 2: pasta */
+  /* Pasta */
   .cake-wrap { width: 288px; max-width: 100%; margin: 20px auto 24px; cursor: pointer; touch-action: manipulation; }
   .cake-wrap:focus-visible { outline-offset: 8px; border-radius: var(--r-ctl); }
   .candles { display: flex; justify-content: center; align-items: flex-end; gap: 2px; height: 80px; position: relative; z-index: 2; margin-bottom: -4px; }
   .candle { position: relative; width: 20px; display: flex; align-items: flex-end; justify-content: center; }
   .candle .stick {
-    width: 8px; height: 44px; border-radius: 2px 2px 0 0;
-    background: repeating-linear-gradient(135deg, #fff 0 4px, #e2467c 4px 8px);
-    box-shadow: inset -2px 0 0 rgba(31, 27, 22, .12);
+    width: 10px; height: 44px; border-radius: 2px 2px 0 0;
+    background: repeating-linear-gradient(135deg, #fff 0 4px, var(--accent) 4px 8px);
+    border: 2px solid var(--ink);
   }
   .candle .flame {
     position: absolute; bottom: 44px; left: 50%; width: 12px; height: 20px; margin-left: -6px;
-    background: radial-gradient(ellipse at 50% 75%, #fff8c4 0 22%, var(--gold) 45%, #ff7a1a 80%);
+    background: radial-gradient(ellipse at 50% 75%, #fff8c4 0 22%, var(--yellow) 45%, #ff7a1a 80%);
     border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-    box-shadow: 0 0 12px 3px rgba(255, 190, 60, .4);
     transform-origin: 50% 100%;
     animation: flicker .2s ease-in-out infinite alternate;
   }
   @keyframes flicker { from { transform: rotate(-3deg) scaleY(1); } to { transform: rotate(3deg) scaleY(1.08); } }
   .candle.out .flame { display: none; }
-  .candle .smoke { position: absolute; bottom: 44px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: rgba(94, 85, 74, .45); opacity: 0; }
+  .candle .smoke { position: absolute; bottom: 44px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: rgba(79, 71, 96, .45); opacity: 0; }
   .candle.out .smoke { animation: smoke 1s var(--ease) forwards; }
   @keyframes smoke { 0% { opacity: .8; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-40px) scale(3.5); } }
-  .layer { position: relative; margin: 0 auto; }
-  .layer.top { width: 84%; height: 56px; border-radius: 8px 8px 0 0; background: linear-gradient(#ffdce8, #f8c6d7); }
+  .layer { position: relative; margin: 0 auto; border: 3px solid var(--ink); }
+  .layer.top { width: 84%; height: 56px; border-radius: 6px 6px 0 0; background: var(--accent-soft); border-bottom: 0; }
   .layer.bottom {
-    width: 100%; height: 72px; border-radius: 8px 8px 4px 4px;
-    background: linear-gradient(#8a5640, #6c3f2e);
+    width: 100%; height: 72px; border-radius: 6px 6px 0 0; background: #7a4a36;
     display: flex; align-items: center; justify-content: center;
-    color: #ffdce8; font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums;
+    color: var(--accent-soft); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums;
   }
   .layer.bottom::before {
-    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: #f8c6d7; border-radius: 8px 8px 0 0;
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: var(--accent-soft);
     -webkit-mask: linear-gradient(#000 0 6px, transparent 6px), radial-gradient(circle at 12px 6px, #000 8px, transparent 9px) 0 0 / 24px 32px repeat-x;
             mask: linear-gradient(#000 0 6px, transparent 6px), radial-gradient(circle at 12px 6px, #000 8px, transparent 9px) 0 0 / 24px 32px repeat-x;
   }
-  .plate { width: 112%; margin-left: -6%; height: 12px; border-radius: 6px; background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 16px rgba(31, 27, 22, .10); }
+  .plate { width: 112%; margin-left: -6%; height: 16px; border: 3px solid var(--ink); border-radius: var(--r-ctl); background: var(--paper); }
 
-  /* Parlak an 3: yaş */
-  .age-num {
-    font-size: 112px; line-height: 1; font-weight: 500; letter-spacing: -.03em;
-    color: var(--accent); font-variant-numeric: tabular-nums; margin-bottom: 8px;
+  /* Kutlama */
+  .age-badge {
+    width: 96px; height: 96px; margin: 0 auto 20px; border-radius: 50%;
+    background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+    font-size: 48px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+    display: flex; align-items: center; justify-content: center;
   }
-  .final-title { font-size: 32px; margin-bottom: 24px; }
+  .final-title { font-size: 36px; color: var(--accent); margin-bottom: 24px; }
   .letter { text-align: left; }
-  .letter p { color: var(--text); margin-bottom: 12px; }
-  .sign { text-align: right; color: var(--accent); font-weight: 500; margin-top: 4px; }
-  .ps { font-size: 14px; line-height: 20px; color: var(--muted); text-align: left; margin: 4px 0 24px; }
+  .letter p { color: var(--ink); margin-bottom: 12px; }
+  .sign { text-align: right; color: var(--accent); font-weight: 600; margin-top: 4px; }
+  .ps { font-size: 14px; line-height: 20px; color: var(--text-2); text-align: left; margin: 4px 0 24px; }
+
+  /* Şarkılar (Spotify) */
+  .songs { text-align: left; margin-bottom: 24px; }
+  .songs-title { color: var(--ink); font-weight: 600; margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip {
+    min-height: 40px; padding: 8px 12px;
+    font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; text-align: left;
+    color: var(--ink); background: var(--paper);
+    border: 2px solid var(--ink); border-radius: var(--r-ctl); cursor: pointer;
+    transition: background-color .15s var(--ease);
+  }
+  .chip:hover { background: #f6efe8; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .player { border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; background: #282828; min-height: 158px; }
+  .player iframe { display: block; width: 100%; height: 152px; border: 0; }
+  .player-note { font-size: 14px; line-height: 20px; color: var(--text-2); margin: 8px 0 0; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
@@ -221,7 +215,7 @@
 <!-- 1. Giriş -->
 <section class="stage active" id="s-intro">
   <div class="gift" aria-hidden="true">
-    <div class="lid"><span class="bow l"></span><span class="bow r"></span><span class="knot"></span></div>
+    <div class="lid"><span class="bow l"></span><span class="bow r"></span></div>
     <div class="box"></div>
   </div>
   <h1><span data-name></span>, sana bir hediye var</h1>
@@ -289,17 +283,24 @@
 
 <!-- 6. Kutlama -->
 <section class="stage" id="s-final">
-  <div class="age-num" data-age></div>
+  <div class="age-badge" data-age></div>
   <h1 class="final-title">İyi ki doğdun <span data-name></span>!</h1>
   <div class="letter">
-    <p>Yıllardır seni ragebaitliyorum ve fark ettin mi bilmiyorum ama bu sayfanın tamamı da bir ragebaitti 😂</p>
+    <p>Yıllardır seni ragebaitliyorum ve fark ettin mi bilmiyorum ama bu sayfanın tamamı da bir ragebaitti.</p>
     <p>Şaka bir yana: iyi ki varsın, iyi ki arkadaşımsın. <span data-age></span> yaşın sana çok yakışsın. Yeni yaşında hep gül, hep kazan, hep eğlen.</p>
-    <p>Sinirlenmek hariç. O benim işim 😎</p>
+    <p>Sinirlenmek hariç. O benim işim.</p>
     <p class="sign" id="signature"></p>
   </div>
   <p class="ps">P.S. Seneye daha zor bir sayfa hazırlayacağım. Şimdiden hazırlan.</p>
+
+  <div class="songs">
+    <p class="songs-title">Senin için seçtiğim şarkılar</p>
+    <div class="chips" id="chips"></div>
+    <div class="player" id="player"><div id="spotifyEmbed"></div></div>
+    <p class="player-note">Spotify'a giriş yaptıysan şarkının tamamı, yapmadıysan 30 saniyelik kısmı çalar</p>
+  </div>
+
   <div class="row">
-    <button class="btn" id="songBtn">Şarkıyı çal</button>
     <button class="btn secondary" id="restartBtn">Bir daha sinirlen</button>
   </div>
 </section>
@@ -309,7 +310,13 @@
 const CONFIG = {
   name: "Alimete",
   age: 12,
-  from: "Seni en çok sinir eden arkadaşın"
+  from: "Seni en çok sinir eden arkadaşın",
+  /* Spotify şarkıları: ilk sıradaki kutlamada açılır */
+  songs: [
+    { title: "İyi ki Doğdun · Can Bonomo", uri: "spotify:track:51qhFS6BXk6tTLVlzBVxWF" },
+    { title: "İyi Ki Doğdun Osuruklu Kardeşim", uri: "spotify:track:5VxQSwnxms65IYuwYwV47O" },
+    { title: "İyi Ki Doğdun · Sevimli Dostlar", uri: "spotify:track:0bizqAZuJWjedHp5WxqBgt" }
+  ]
 };
 /* ============================================== */
 
@@ -336,7 +343,7 @@ function shake(el) {
   el.classList.add("shake");
 }
 
-/* ---------- Ses ---------- */
+/* ---------- Efekt sesleri ---------- */
 let actx = null;
 function audio() {
   if (!actx) {
@@ -378,30 +385,79 @@ const sfx = {
   puff() { tone(300, 0.08, "triangle", 0.06); }
 };
 
-function playSong() {
-  const ctx = audio();
-  if (!ctx) return;
-  const N = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
-  const song = [
-    ["G4", .75], ["G4", .25], ["A4", 1], ["G4", 1], ["C5", 1], ["B4", 2],
-    ["G4", .75], ["G4", .25], ["A4", 1], ["G4", 1], ["D5", 1], ["C5", 2],
-    ["G4", .75], ["G4", .25], ["G5", 1], ["E5", 1], ["C5", 1], ["B4", 1], ["A4", 2],
-    ["F5", .75], ["F5", .25], ["E5", 1], ["C5", 1], ["D5", 1], ["C5", 3]
-  ];
-  const beat = 0.42;
-  let when = 0.1;
-  for (const [n, d] of song) {
-    tone(N[n], d * beat * 0.95, "triangle", 0.18, when);
-    tone(N[n] / 2, d * beat * 0.95, "sine", 0.06, when);
-    when += d * beat;
+/* ---------- Spotify oynatıcı ---------- */
+let spotify = null, currentSong = 0, playWhenReady = false;
+function embedUrl(uri) {
+  const [, type, id] = uri.split(":");
+  return `https://open.spotify.com/embed/${type}/${id}?utm_source=generator`;
+}
+function buildChips() {
+  const box = $("#chips");
+  box.innerHTML = "";
+  CONFIG.songs.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = s.title;
+    b.setAttribute("aria-pressed", i === currentSong ? "true" : "false");
+    b.addEventListener("click", () => selectSong(i, true));
+    box.appendChild(b);
+  });
+}
+function selectSong(i, play) {
+  currentSong = i;
+  [...$("#chips").children].forEach((c, j) => c.setAttribute("aria-pressed", j === i ? "true" : "false"));
+  const uri = CONFIG.songs[i].uri;
+  if (spotify && spotify.controller) {
+    spotify.controller.loadUri(uri);
+    if (play) spotify.controller.play();
+  } else {
+    const f = $("#player iframe");
+    if (f) f.src = embedUrl(uri);
   }
 }
+function playSong() {
+  if (spotify && spotify.controller) {
+    try { spotify.controller.play(); } catch (e) {}
+  } else {
+    playWhenReady = true;
+  }
+}
+/* Spotify iFrame API: kutlamada şarkıyı kendiliğinden başlatmayı dener */
+window.onSpotifyIframeApiReady = (IFrameAPI) => {
+  IFrameAPI.createController(
+    $("#spotifyEmbed"),
+    { uri: CONFIG.songs[currentSong].uri, width: "100%", height: 152 },
+    (controller) => {
+      spotify = { controller };
+      controller.addListener("ready", () => { if (playWhenReady) { playWhenReady = false; controller.play(); } });
+    }
+  );
+};
+/* API yüklenemezse sade gömülü oynatıcıya geç */
+function fallbackPlayer() {
+  if (spotify || $("#player iframe")) return;
+  const f = document.createElement("iframe");
+  f.src = embedUrl(CONFIG.songs[currentSong].uri);
+  f.title = "Spotify oynatıcı";
+  f.loading = "lazy";
+  f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+  $("#spotifyEmbed").replaceWith(f);
+}
+(function loadSpotify() {
+  buildChips();
+  const s = document.createElement("script");
+  s.src = "https://open.spotify.com/embed/iframe-api/v1";
+  s.async = true;
+  s.onerror = fallbackPlayer;
+  document.head.appendChild(s);
+  setTimeout(() => { if (!spotify) fallbackPlayer(); }, 8000);
+})();
 
-/* ---------- Konfeti (yalnızca kutlamada, bir kez) ---------- */
+/* ---------- Konfeti (yalnızca kutlamada) ---------- */
 const confetti = (() => {
   const c = $("#confetti"), ctx = c.getContext("2d");
   let parts = [], running = false, until = 0;
-  const colors = ["#d6336c", "#ffc93c", "#f8c6d7", "#1f1b16", "#ffffff"];
+  const colors = ["#d6336c", "#ffc93c", "#1f1a2e", "#ffffff", "#ffd3e1"];
   function resize() {
     c.width = innerWidth * devicePixelRatio;
     c.height = innerHeight * devicePixelRatio;
@@ -480,23 +536,23 @@ async function runLoading(attempt) {
     const iv = setInterval(() => { i = Math.min(i + 1, msgs.length - 1); status.textContent = msgs[i]; }, 1100);
     await animateTo(0, 99, 4200, setPct);
     await sleep(1800);
-    status.textContent = "Hâlâ son bir saniye… 🙂";
+    status.textContent = "Hâlâ son bir saniye…";
     await sleep(1800);
     clearInterval(iv);
     status.textContent = "";
     sfx.buzz();
     shake($("#s-loading"));
-    $("#errBox").innerHTML = "<b>Hata: hediye yüklenemedi</b><br>Sebep: sabırsız kullanıcı tespit edildi 😂";
+    $("#errBox").innerHTML = "<b>Hata: hediye yüklenemedi</b><br>Sebep: sabırsız kullanıcı tespit edildi";
     $("#errBox").hidden = false;
     $("#retryBtn").hidden = false;
   } else {
-    status.textContent = "Baştan başlıyoruz… 🙃";
+    status.textContent = "Baştan başlıyoruz…";
     await animateTo(99, 0, 1500, setPct);
     await sleep(500);
     status.textContent = "Bu sefer hızlı, söz";
     await animateTo(0, 100, 1600, setPct);
     sfx.ok();
-    status.innerHTML = "Yüklendi<br>Ama hediyeyi almak o kadar kolay değil 😏";
+    status.innerHTML = "Yüklendi<br>Ama hediyeyi almak o kadar kolay değil";
     $("#loadNext").hidden = false;
   }
 }
@@ -506,13 +562,13 @@ $("#loadNext").addEventListener("click", () => { show("s-run"); resetRunBtn(); }
 /* ---------- 3. Kaçan buton ---------- */
 const DODGES = 8;
 const dodgeMsgs = [
-  "Hop, kaçtı 😜",
-  "Yavaş ol biraz 😂",
+  "Hop, kaçtı",
+  "Yavaş ol biraz",
   "Az kaldı… (değil)",
-  "Sinirlendin mi? 🤭",
+  "Sinirlendin mi?",
   "Bu buton seni sevmiyor galiba",
   "Parmakların mı yavaş, buton mu hızlı?",
-  "Son bir kere dene… belki 😏",
+  "Son bir kere dene… belki",
   "Tamam tamam, acıdım sana. Şimdi basabilirsin."
 ];
 let dodges = 0, lastDodge = 0, btnX = 0, btnY = 0;
@@ -525,7 +581,7 @@ function resetRunBtn() {
   dodges = 0;
   runBtn.classList.remove("dark");
   runBtn.textContent = "Hediyemi al";
-  $("#runMsg").textContent = "Tek yapman gereken butona basmak. Çok kolay 😇";
+  $("#runMsg").textContent = "Tek yapman gereken butona basmak. Çok kolay.";
   $("#runCount").textContent = "";
   runBtn.style.transition = "none";
   placeRunBtn((arena.clientWidth - runBtn.offsetWidth) / 2, (arena.clientHeight - runBtn.offsetHeight) / 2);
@@ -539,8 +595,8 @@ function dodge() {
   lastDodge = now;
   dodges++;
   sfx.boing();
-  const maxX = Math.max(0, arena.clientWidth - runBtn.offsetWidth - 8);
-  const maxY = Math.max(0, arena.clientHeight - runBtn.offsetHeight - 8);
+  const maxX = Math.max(0, arena.clientWidth - runBtn.offsetWidth - 12);
+  const maxY = Math.max(0, arena.clientHeight - runBtn.offsetHeight - 12);
   let x, y, tries = 0;
   do {
     x = 4 + Math.random() * maxX;
@@ -570,9 +626,9 @@ runBtn.addEventListener("click", () => {
 /* ---------- 4. Güvenlik kontrolü ---------- */
 let robotTries = 0, sureStep = 0;
 const sureQs = [
-  () => `${CONFIG.age} mü? Emin misin? Daha küçük gösteriyorsun 🤨`,
-  () => "Kesin mi? Son kararın mı? 🧐",
-  () => "Yemin et 😤"
+  () => `${CONFIG.age} mü? Emin misin? Daha küçük gösteriyorsun.`,
+  () => "Kesin mi? Son kararın mı?",
+  () => "Yemin et"
 ];
 const sureYes = ["Evet, eminim", "Evet", "Yemin ederim"];
 function resetCaptcha() {
@@ -606,13 +662,13 @@ $("#robot").addEventListener("change", async (e) => {
 });
 function checkAge() {
   const v = parseInt($("#ageIn").value, 10);
-  if (isNaN(v)) { $("#capMsg").textContent = "Bir sayı yazman lazım 🙄"; shake($("#s-captcha")); return; }
+  if (isNaN(v)) { $("#capMsg").textContent = "Bir sayı yazman lazım."; shake($("#s-captcha")); return; }
   if (v !== CONFIG.age) {
     sfx.buzz();
     shake($("#s-captcha"));
-    if (v === CONFIG.age - 1) $("#capMsg").textContent = "O geçen seneydi 😂 Bir daha dene.";
-    else if (v > CONFIG.age) $("#capMsg").textContent = "O kadar büyük değilsin 😂 Bir daha dene.";
-    else $("#capMsg").textContent = "Yanlış. Kendi yaşını bile bilmiyor musun? 😂";
+    if (v === CONFIG.age - 1) $("#capMsg").textContent = "O geçen seneydi. Bir daha dene.";
+    else if (v > CONFIG.age) $("#capMsg").textContent = "O kadar büyük değilsin. Bir daha dene.";
+    else $("#capMsg").textContent = "Yanlış. Kendi yaşını bile bilmiyor musun?";
     return;
   }
   $("#ageBox").hidden = true;
@@ -632,7 +688,7 @@ $("#yesBtn").addEventListener("click", async () => {
   if (sureStep < sureQs.length) { sfx.boing(); askSure(); return; }
   $("#sureBox").hidden = true;
   sfx.ok();
-  $("#capMsg").textContent = "Tamam, inandım. Geçebilirsin 😌";
+  $("#capMsg").textContent = "Tamam, inandım. Geçebilirsin.";
   await sleep(1300);
   show("s-cake");
   buildCandles();
@@ -640,7 +696,7 @@ $("#yesBtn").addEventListener("click", async () => {
 $("#noBtn").addEventListener("click", () => {
   sfx.buzz();
   shake($("#s-captcha"));
-  $("#capMsg").textContent = "O zaman neden yazdın? 😂 Bir daha soruyorum: " + sureQs[sureStep]();
+  $("#capMsg").textContent = "O zaman neden yazdın? Bir daha soruyorum: " + sureQs[sureStep]();
 });
 
 /* ---------- 5. Pasta ---------- */
@@ -697,7 +753,7 @@ function relightOne() {
   lit = 1;
   sfx.buzz();
   shake($("#s-cake"));
-  $("#cakeMsg").innerHTML = "Ha? Biri tekrar yandı 😈<br><b>Sihirli mum.</b> Son ragebait, söz 😂";
+  $("#cakeMsg").innerHTML = "Ha? Biri tekrar yandı.<br><b>Sihirli mum.</b> Son ragebait, söz.";
 }
 function blowRandom() {
   const on = [...document.querySelectorAll(".candle:not(.out)")];
@@ -753,8 +809,8 @@ async function celebrate() {
   confetti(6000);
   playSong();
 }
-$("#songBtn").addEventListener("click", () => { playSong(); confetti(2500); });
 $("#restartBtn").addEventListener("click", () => {
+  if (spotify && spotify.controller) { try { spotify.controller.pause(); } catch (e) {} }
   setPct(0);
   show("s-intro");
 });
