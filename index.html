@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alimete için bir sürpriz</title>
 <meta name="description" content="Sana özel bir hediye var. Aç bakalım.">
+<meta name="robots" content="noindex, nofollow, noimageindex">
 <meta property="og:title" content="Alimete için bir sürpriz">
 <meta property="og:description" content="Sana özel bir hediye var. Aç bakalım.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect x=%223%22 y=%2210%22 width=%2226%22 height=%2219%22 rx=%222%22 fill=%22%23d6336c%22 stroke=%22%231f1a2e%22 stroke-width=%222%22/><rect x=%2213%22 y=%2210%22 width=%226%22 height=%2219%22 fill=%22%23ffc93c%22/><circle cx=%2211%22 cy=%227%22 r=%224%22 fill=%22%23ffc93c%22 stroke=%22%231f1a2e%22 stroke-width=%222%22/><circle cx=%2221%22 cy=%227%22 r=%224%22 fill=%22%23ffc93c%22 stroke=%22%231f1a2e%22 stroke-width=%222%22/></svg>">
@@ -202,6 +203,30 @@
   .player iframe { display: block; width: 100%; height: 152px; border: 0; }
   .player-note { font-size: 14px; line-height: 20px; color: var(--text-2); margin: 8px 0 0; }
 
+  /* Resimli güvenlik kontrolü */
+  .grid-head { background: var(--accent); color: #fff; border: 3px solid var(--ink); border-bottom: 0; border-radius: var(--r-ctl) var(--r-ctl) 0 0; padding: 12px 16px; text-align: left; font-size: 17px; line-height: 24px; }
+  .grid-head b { display: block; font-size: 20px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border: 3px solid var(--ink); background: var(--ink); margin-bottom: 16px; border-radius: 0 0 var(--r-ctl) var(--r-ctl); }
+  .tile { position: relative; aspect-ratio: 1; padding: 0; border: 0; background: #ddd; cursor: pointer; overflow: hidden; touch-action: manipulation; }
+  .tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .15s var(--ease); }
+  .tile[aria-pressed="true"] img { transform: scale(.84); }
+  .tile[aria-pressed="true"]::after {
+    content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 16px no-repeat;
+    border: 2px solid #fff;
+  }
+  .tile:focus-visible { outline-offset: -4px; }
+
+  /* Arşiv galerisi */
+  .archive { margin-bottom: 24px; text-align: left; }
+  .archive-title { color: var(--ink); font-weight: 600; margin-bottom: 12px; }
+  .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 12px; }
+  .photo { position: relative; margin: 0; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--r-ctl); box-shadow: 4px 4px 0 var(--ink); padding: 4px; }
+  .photo:nth-child(odd) { transform: rotate(-1.5deg); }
+  .photo:nth-child(even) { transform: rotate(1.5deg); }
+  .photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+  .photo figcaption { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; padding: 0 8px; font-size: 14px; font-weight: 600; line-height: 24px; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
     .candle .flame { animation: none; }
@@ -266,6 +291,12 @@
       <button class="btn secondary" id="noBtn">Hayır</button>
     </div>
   </div>
+
+  <div id="gridBox" hidden>
+    <div class="grid-head">Şunun olduğu tüm kareleri seç:<b data-name></b></div>
+    <div class="tiles" id="tiles"></div>
+    <button class="btn" id="gridBtn">Doğrula</button>
+  </div>
 </section>
 
 <!-- 5. Pasta -->
@@ -293,6 +324,11 @@
   </div>
   <p class="ps">P.S. Seneye daha zor bir sayfa hazırlayacağım. Şimdiden hazırlan.</p>
 
+  <div class="archive">
+    <p class="archive-title">Arşivimden seçmeler</p>
+    <div class="photos" id="photos"></div>
+  </div>
+
   <div class="songs">
     <p class="songs-title">Senin için seçtiğim şarkılar</p>
     <div class="chips" id="chips"></div>
@@ -316,7 +352,10 @@ const CONFIG = {
     { title: "İyi ki Doğdun · Can Bonomo", uri: "spotify:track:51qhFS6BXk6tTLVlzBVxWF" },
     { title: "İyi Ki Doğdun Osuruklu Kardeşim", uri: "spotify:track:5VxQSwnxms65IYuwYwV47O" },
     { title: "İyi Ki Doğdun · Sevimli Dostlar", uri: "spotify:track:0bizqAZuJWjedHp5WxqBgt" }
-  ]
+  ],
+  /* Fotoğraflar: img/ klasöründe. "kedi" resimli güvenlik kontrolündeki tuzak kare */
+  photos: ["img/ani-1.webp", "img/ani-2.webp", "img/ani-3.webp", "img/ani-4.webp", "img/ani-5.webp"],
+  cat: "img/kedi.webp"
 };
 /* ============================================== */
 
@@ -638,6 +677,7 @@ function resetCaptcha() {
   $("#robotLabel").hidden = false;
   $("#ageBox").hidden = true;
   $("#sureBox").hidden = true;
+  $("#gridBox").hidden = true;
   $("#ageIn").value = "";
   $("#capMsg").innerHTML = `Bu hediyeyi sadece gerçek <b>${CONFIG.name}</b> açabilir. Kanıtla bakalım.`;
 }
@@ -688,11 +728,70 @@ $("#yesBtn").addEventListener("click", async () => {
   if (sureStep < sureQs.length) { sfx.boing(); askSure(); return; }
   $("#sureBox").hidden = true;
   sfx.ok();
-  $("#capMsg").textContent = "Tamam, inandım. Geçebilirsin.";
+  $("#capMsg").textContent = "Tamam, inandım. Ama son bir kontrol daha var.";
+  buildTiles();
+  $("#gridBox").hidden = false;
+});
+
+/* Resimli kontrol: gerçek fotoğrafların hepsi + kedi seçilmeden geçilmez */
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function buildTiles() {
+  const box = $("#tiles");
+  box.innerHTML = "";
+  const items = shuffle([...CONFIG.photos.map((src) => ({ src, cat: false })), { src: CONFIG.cat, cat: true }]);
+  items.forEach((it, i) => {
+    const b = document.createElement("button");
+    b.className = "tile";
+    b.dataset.cat = it.cat ? "1" : "0";
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", `Kare ${i + 1}`);
+    b.innerHTML = `<img src="${it.src}" alt="" draggable="false">`;
+    b.addEventListener("click", () => {
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    });
+    box.appendChild(b);
+  });
+}
+$("#gridBtn").addEventListener("click", async () => {
+  const tiles = [...document.querySelectorAll(".tile")];
+  const sel = (t) => t.getAttribute("aria-pressed") === "true";
+  const realAll = tiles.filter((t) => t.dataset.cat === "0").every(sel);
+  const catSel = tiles.filter((t) => t.dataset.cat === "1").every(sel);
+  if (realAll && !catSel) {
+    sfx.buzz();
+    shake($("#s-captcha"));
+    $("#capMsg").textContent = "Kediyi unuttun. O da sensin.";
+    return;
+  }
+  if (!realAll) {
+    sfx.buzz();
+    shake($("#s-captcha"));
+    $("#capMsg").textContent = "Kendini tanımadın mı? Bir daha bak.";
+    return;
+  }
+  sfx.ok();
+  $("#gridBox").hidden = true;
+  $("#capMsg").textContent = "Doğru. Kedi de sensin. Geçebilirsin.";
   await sleep(1300);
   show("s-cake");
   buildCandles();
 });
+
+/* Kutlamadaki arşiv galerisi */
+(function buildPhotos() {
+  const box = $("#photos");
+  [...CONFIG.photos, CONFIG.cat].forEach((src, i, all) => {
+    const f = document.createElement("figure");
+    f.className = "photo";
+    const isCat = i === all.length - 1;
+    f.innerHTML = `<img src="${src}" alt="${isCat ? "Baykuş kanatlı kedi" : CONFIG.name + " fotoğrafı " + (i + 1)}" loading="lazy" width="640" height="640">` +
+      (isCat ? "<figcaption>Bu da sen</figcaption>" : "");
+    box.appendChild(f);
+  });
+})();
 $("#noBtn").addEventListener("click", () => {
   sfx.buzz();
   shake($("#s-captcha"));

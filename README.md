@@ -5,9 +5,9 @@ Tek dosyalık (`index.html`) bir doğum günü sürprizi. Önce trolleyip sonra 
 1. **Hediyeyi aç**: Her şey masum başlıyor.
 2. **Sahte yükleme**: Çubuk %99'da takılıyor, sonra "sabırsız kullanıcı tespit edildi" hatası çıkıyor.
 3. **Kaçan buton**: "Hediyemi al" butonu 8 kez kaçıyor.
-4. **Güvenlik kontrolü**: "Ben robot değilim" kutusu kendi kendine boşalıyor, sonra "12 mi? Emin misin?" diye üç kez soruluyor.
+4. **Güvenlik kontrolü**: "Ben robot değilim" kutusu kendi kendine boşalıyor, "12 mi? Emin misin?" diye üç kez soruluyor, sonra "Alimete'nin olduğu tüm kareleri seç" deniyor. Kedi seçilmeden geçilmiyor.
 5. **Pasta**: 12 mum, pastaya dokunarak ya da mikrofona üfleyerek söndürülüyor. Bir mum tekrar yanıyor.
-6. **Kutlama**: Konfeti, mesaj ve Spotify'dan gerçek doğum günü şarkıları.
+6. **Kutlama**: Konfeti, mesaj, "Arşivimden seçmeler" fotoğraf galerisi ve Spotify'dan gerçek doğum günü şarkıları.
 
 ## Kişiselleştirme
 
@@ -24,6 +24,8 @@ const CONFIG = {
   ]
 };
 ```
+
+Fotoğraflar `img/` klasöründe, listesi `CONFIG.photos` içinde. Yeni fotoğrafı kare kırpıp oraya koy ve listeye ekle.
 
 Başka bir şarkı eklemek için Spotify'da şarkıda **Paylaş → Şarkı bağlantısını kopyala** de. Bağlantıdaki `track/` sonrasındaki kodu `spotify:track:KOD` şeklinde yaz.
 
