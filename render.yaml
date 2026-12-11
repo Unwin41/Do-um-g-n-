@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: alimete-dogum-gunu
+    runtime: static
+    buildCommand: echo "Derleme gerekmiyor"
+    staticPublishPath: .
