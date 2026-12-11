@@ -43,3 +43,11 @@ Başka bir şarkı eklemek için Spotify'da şarkıda **Paylaş → Şarkı bağ
 4. **Deploy**'a bas. Gelen `https://....onrender.com` linkini Alimete'ye gönder.
 
 (Alternatif: Render'da **New + → Blueprint** seçersen `render.yaml` dosyası ayarları kendiliğinden yapar.)
+
+## Fotoğraf kaynakları
+
+Doğrulama adımındaki diğer kişiler [Pexels](https://www.pexels.com/license/) lisansıyla ücretsiz kullanılabilen stok fotoğraflardır:
+
+- [Boy with Short, Black Hair](https://www.pexels.com/photo/boy-with-short-black-hair-19907473/) (`img/kisi-1.webp`)
+- [Black and White Portrait of a Teenage Boy](https://www.pexels.com/photo/black-and-white-portrait-of-a-teenage-boy-16890145/) (`img/kisi-2.webp`)
+- [Boy in Black T-shirt](https://www.pexels.com/photo/boy-in-black-t-shirt-25849085/) (`img/kisi-3.webp`)
