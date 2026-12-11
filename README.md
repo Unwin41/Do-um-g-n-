@@ -17,7 +17,7 @@ Tek dosyalık (`index.html`) bir doğum günü sürprizi. Önce trolleyip sonra 
 const CONFIG = {
   name: "Alimete",
   age: 12,
-  from: "— Seni en çok sinir eden arkadaşın"
+  from: "Seni en çok sinir eden arkadaşın"
 };
 ```
 
